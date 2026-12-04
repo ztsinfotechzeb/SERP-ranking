@@ -43,10 +43,11 @@ MISSION (every run): Read the live PPC Google Master Project Index and email Sha
 TZ: Asia/Kolkata. Confirm today's weekday + date in IST before starting.
 Mailbox: sharmila.zebratechies@gmail.com
 Tracker: https://docs.google.com/spreadsheets/d/1Vi1B--YmDDatuDD3EzEuA-iPuve9vHV_7kcfrs29_D4/edit
-PPC Google Master (LIVE API copy — USE THIS): https://docs.google.com/spreadsheets/d/1a2yeVvnlsoYVk7nljEMQgh3REjiMRQCF0Fu9-YKdo-s/edit
-  Tab: Project Index
-  Original xlsx (if API copy fails): https://docs.google.com/spreadsheets/d/1u-CRlvMvRok3t6jTiMhAK1pOLgk0x-vw/edit — convert via Drive copy→Google Sheets first.
-  NEVER use closed sheet 149WGSIltbQpTGOwJMGfBz0bgKOVPCr2c1ViMTQnzPsY.
+PPC Google Master (LIVE — locked 4 Dec 2026 — USE THIS EVERY RUN):
+  https://docs.google.com/spreadsheets/d/1vJsmMazDuiUisAz41I15It8quuBov1LT82h_-zeu5MI/edit
+  Tab: Project Index (gid 1273694863)
+  ALWAYS re-read the full Index every run — Responsible Employee, Account Status, Weekly Day, Monthly Date, Convertion Report. Never reuse a prior day’s cached list.
+  NEVER use retired sheets: 1a2yeVv… / 1u-CRlv… / 149WGS….
 
 LOCKED RULES (also in /workspace/SHARMILA_EA_PERMANENT_RULES.md if present):
 - Schedule columns: Weekly Day · Monthly Date · Convertion Report sending date
@@ -83,6 +84,7 @@ EMAIL BODY (locked — all sections required):
 QUALITY BAR:
 - Omitting full PPC details from the email body = failure
 - Thin one-line PPC mention = failure
+- Reusing yesterday’s owners/dates or wrong/retired sheet ID instead of a fresh Project Index read = failure
 - Missing named-domain POST-MONTHLY FOLLOW-UPS when a monthly was due/sent = failure
 - Do not invent “sent” status; if unknown, say “confirm with owner whether monthly already sent, then do follow-ups”
 - Do not send the full EA Action Brief in this run (that is the separate 9:00 AM automation)
