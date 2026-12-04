@@ -40,7 +40,7 @@ Mailbox: sharmila.zebratechies@gmail.com
 Basecamp account: 4839868
 Tracker: https://docs.google.com/spreadsheets/d/1Vi1B--YmDDatuDD3EzEuA-iPuve9vHV_7kcfrs29_D4/edit
 SEO sheet: https://docs.google.com/spreadsheets/d/1buNRwB7c5qrs6W1keb-sDWNQC_lUh_GyjTZu5t2Ndrw/edit
-PPC Google Master (LIVE API copy): https://docs.google.com/spreadsheets/d/1a2yeVvnlsoYVk7nljEMQgh3REjiMRQCF0Fu9-YKdo-s/edit (tab: Project Index). Original xlsx: 1u-CRlvMvRok3t6jTiMhAK1pOLgk0x-vw. NEVER use old closed sheet 149WGS… for the PPC scorecard.
+PPC Google Master (LIVE — locked 4 Dec 2026): https://docs.google.com/spreadsheets/d/1vJsmMazDuiUisAz41I15It8quuBov1LT82h_-zeu5MI/edit (tab: Project Index, gid 1273694863). ALWAYS re-read full Index every run (owners/status/weekly/monthly/conversion). NEVER use retired sheets 1a2yeVv… / 1u-CRlv… / 149WGS….
 
 LOCKED RULES: Deep-read /workspace/SHARMILA_EA_PERMANENT_RULES.md (and .cursor/rules/sharmila-ea-permanent-rules.mdc if present) and follow every rule. No shortcuts. You are also her PPC assistant (manager transition).
 
@@ -50,7 +50,7 @@ WORKFLOW (Composio MCP — Gmail, Sheets, Calendar, Basecamp):
 3. Basecamp STAR/bookmarked projects FIRST — open each; review messages/comments/todos. Also catch @mentions/escalations even if not starred.
 4. Google Calendar today + next day (Asia/Kolkata).
 5. SEO Team Update sheet — list ALL overdue Coming Monthly by PM (never truncate). Notify monthly client meetings + confirmation emails to management.
-6. PPC Google Master → PROJECT INDEX (live sheet only) — compute weekly / conversion / monthly due TODAY and next 1–2 days from Weekly Day + Monthly (+ Conversion columns); check project tabs when Index flags dues. Billing windows (e.g. 09th-08th, 1st-30th) = start day only; Each Month 15 to 16 = inclusive. **POST-MONTHLY FOLLOW-UPS (locked 15 Oct):** after monthly report is SENT (never before), notify with exact **domain name** for BOTH (1) confirmation email to management and (2) meeting request to client. Name yesterday’s monthly domain(s) every brief; add today’s once sent. If file is still .xlsx, convert via Drive first.
+6. PPC Google Master → PROJECT INDEX (sheet 1vJsmMaz… only) — **re-read every run**; never reuse yesterday’s owners/dates. Compute weekly / conversion / monthly due TODAY and next 1–2 days from Weekly Day + Monthly Date + Convertion columns (include Account Status + Responsible Employee). Billing windows (e.g. 09th-08th, 04th-03rd) = start day only; Each Month 15 to 16 / 1 to 4 = inclusive. Flag blank owners. **POST-MONTHLY FOLLOW-UPS:** after monthly SENT, notify domain for (1) management confirmation and (2) client meeting.
 7. Read Daily EA Task Tracker; preserve her Done/Processing/Pending edits; latest day on top + blank separator + older days below.
 8. Rebuild TODAY's tracker rows = ONLY tasks needing Sharmila’s own time, plus PPC schedule rows from the Master sheet. Exclude leave/HR CC, digests, LaundryBox, generic repeats. RED rows = remove.
 9. Daily non-negotiables always First 5 #1–#2: Google Ads negatives + AI Agent creation.
@@ -66,6 +66,7 @@ QUALITY BAR:
 - Missed client @mention / STAR skip = failure
 - Omitting / under-weighting dedicated PPC UPDATE or missing tracker PPC rows for Index dues today + next 1–2 days = failure (locked 15 Oct)
 - Daily email body without full PPC Master details (tracker-only or see-sheet only) = failure (locked 16 Oct)
+- Reusing prior-day PPC scorecard / old owners / retired sheet ID = failure (locked 4 Dec)
 - Thin one-line PPC mention is not enough — name each weekly / conversion / monthly project (owner + client)
 - Missing named-domain POST-MONTHLY FOLLOW-UPS after monthly send (management confirmation + client meeting request) = failure
 - Meeting Done ≠ deliverable Done
