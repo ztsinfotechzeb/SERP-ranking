@@ -1,0 +1,36 @@
+# Backlink Agent settings for zebratechies.com
+# API keys are NOT stored here. Set them as Windows environment variables:
+#   BING_API_KEY  - Bing Webmaster Tools API key (optional)
+#   OPR_API_KEY   - Open PageRank API key (optional, free at openpagerank.com)
+
+my_site:
+  domain: zebratechies.com
+  # Exactly as the site is registered in Bing Webmaster Tools
+  bing_site_url: https://www.zebratechies.com/
+
+competitors:
+  # Folder name under data/competitors/  ->  competitor domain
+  # Put each competitor's backlink export (CSV) into its folder.
+  competitor1: example-competitor-1.com
+  competitor2: example-competitor-2.com
+  competitor3: example-competitor-3.com
+
+monitor:
+  workers: 4              # parallel page checks; keep low on an 8 GB laptop
+  timeout_seconds: 20
+  max_page_mb: 3          # skip pages bigger than this
+
+gap_finder:
+  min_competitors: 2      # domain must link to at least this many competitors
+  exclude_domains:        # big platforms you can't realistically pitch
+    - google.com
+    - facebook.com
+    - twitter.com
+    - x.com
+    - linkedin.com
+    - youtube.com
+    - instagram.com
+    - pinterest.com
+    - wikipedia.org
+    - blogspot.com
+    - wordpress.com
