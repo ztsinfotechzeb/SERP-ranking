@@ -1,7 +1,7 @@
 """
 title: SEO Data
 author: zebratechies
-version: 1.1
+version: 1.2
 requirements: google-api-python-client, google-auth, requests, beautifulsoup4
 description: Gives the model real data: your Google Search Console queries/pages, GA4 traffic, and on-page SEO of any URL (yours or a competitor's).
 """
@@ -32,6 +32,10 @@ def _table(rows, cols):
 
 class Tools:
     class Valves(BaseModel):
+        credentials_json: str = Field(
+            default="",
+            description="Paste the whole service account JSON key here (recommended). "
+                        "If filled, credentials_path is ignored.")
         credentials_path: str = Field(
             default="/var/snap/open-webui/common/keys/google-service-account.json",
             description="Service account JSON key path (snap install). Docker: /app/backend/data/google-service-account.json")
@@ -53,8 +57,26 @@ class Tools:
         except ImportError:
             raise RuntimeError("Google libraries missing in Open WebUI: install "
                                "google-api-python-client and google-auth")
-        creds = service_account.Credentials.from_service_account_file(
-            self.valves.credentials_path, scopes=[scope])
+        raw = (self.valves.credentials_json or "").strip()
+        if raw:
+            try:
+                info = json.loads(raw)
+            except ValueError:
+                raise RuntimeError("credentials_json is not valid JSON: paste the whole key file, "
+                                   "from the first { to the last }")
+            creds = service_account.Credentials.from_service_account_info(info, scopes=[scope])
+        else:
+            path = self.valves.credentials_path
+            try:
+                with open(path, encoding="utf-8") as f:
+                    info = json.load(f)
+            except FileNotFoundError:
+                raise RuntimeError(f"Key file not visible to Open WebUI at {path}. "
+                                   "Fix: paste the key into the credentials_json valve.")
+            except PermissionError:
+                raise RuntimeError(f"Open WebUI may not read {path} (permission denied). "
+                                   "Fix: paste the key into the credentials_json valve.")
+            creds = service_account.Credentials.from_service_account_info(info, scopes=[scope])
         return build(api, version, credentials=creds, cache_discovery=False)
 
     def _gsc(self, body):
