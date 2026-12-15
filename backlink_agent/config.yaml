@@ -11,9 +11,18 @@ my_site:
 competitors:
   # Folder name under data/competitors/  ->  competitor domain
   # Put each competitor's backlink export (CSV) into its folder.
-  competitor1: example-competitor-1.com
-  competitor2: example-competitor-2.com
-  competitor3: example-competitor-3.com
+  # Source: "Competitor Results for zebratechies.com" (DA in brackets)
+  techmagnate: techmagnate.com          # DA 42 - SEO, PPC, Digital Marketing, Web Dev
+  pagetraffic: pagetraffic.com          # DA 43 - SEO, International SEO, PPC, Link Building
+  ebrandz: ebrandz.com                  # DA 42 - SEO, PPC, Local SEO
+  seovalley: seovalley.com              # DA 28 - SEO, PPC, SMM
+  roiminds: roiminds.com                # DA 26 - SEO, PPC, CRO, Ecommerce
+  webspero: webspero.com                # DA 36 - SEO, PPC, Web Dev
+  indeedseo: indeedseo.com              # DA 34 - SEO, PPC, Social, Web Dev
+  hustlemarketers: hustlemarketers.com  # DA 21 - SEO, B2B, Ecommerce
+  schbang: schbang.com                  # DA 30 - Branding, Social Media
+  socialbeat: socialbeat.in             # DA 35 - Performance Marketing, SEO
+  obeliskinfotech: obeliskinfotech.com  # DA 20 - SEO, Web Dev
 
 monitor:
   workers: 4              # parallel page checks; keep low on an 8 GB laptop
@@ -21,7 +30,7 @@ monitor:
   max_page_mb: 3          # skip pages bigger than this
 
 gap_finder:
-  min_competitors: 2      # domain must link to at least this many competitors
+  min_competitors: 3      # with 11 competitors, 3+ = strong signal; use --min 2 for more
   exclude_domains:        # big platforms you can't realistically pitch
     - google.com
     - facebook.com
