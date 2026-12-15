@@ -1,7 +1,7 @@
 """
-title: SEO Data (Search Console + GA4 + Page Audit)
+title: SEO Data
 author: zebratechies
-version: 1.0
+version: 1.1
 requirements: google-api-python-client, google-auth, requests, beautifulsoup4
 description: Gives the model real data: your Google Search Console queries/pages, GA4 traffic, and on-page SEO of any URL (yours or a competitor's).
 """
@@ -33,21 +33,26 @@ def _table(rows, cols):
 class Tools:
     class Valves(BaseModel):
         credentials_path: str = Field(
-            default="/app/backend/data/google-service-account.json",
-            description="Path (inside the Open WebUI container/host) to the service account JSON key")
+            default="/var/snap/open-webui/common/keys/google-service-account.json",
+            description="Service account JSON key path (snap install). Docker: /app/backend/data/google-service-account.json")
         gsc_site_url: str = Field(
             default="sc-domain:zebratechies.com",
             description="GSC property: 'sc-domain:zebratechies.com' (domain property) "
                         "or 'https://www.zebratechies.com/' (URL-prefix property)")
-        ga4_property_id: str = Field(default="", description="GA4 property ID, numbers only")
+        ga4_property_id: str = Field(
+            default="", description="GA4 property ID, numbers only (Admin -> Property details)")
 
     def __init__(self):
         self.valves = self.Valves()
 
     # ------------------------------------------------------------ helpers
     def _service(self, api, version, scope):
-        from google.oauth2 import service_account
-        from googleapiclient.discovery import build
+        try:
+            from google.oauth2 import service_account
+            from googleapiclient.discovery import build
+        except ImportError:
+            raise RuntimeError("Google libraries missing in Open WebUI: install "
+                               "google-api-python-client and google-auth")
         creds = service_account.Credentials.from_service_account_file(
             self.valves.credentials_path, scopes=[scope])
         return build(api, version, credentials=creds, cache_discovery=False)
