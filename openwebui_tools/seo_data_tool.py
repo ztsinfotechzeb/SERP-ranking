@@ -40,7 +40,7 @@ class Tools:
             description="GSC property: 'sc-domain:zebratechies.com' (domain property) "
                         "or 'https://www.zebratechies.com/' (URL-prefix property)")
         ga4_property_id: str = Field(
-            default="", description="GA4 property ID, numbers only (Admin -> Property details)")
+            default="316930486", description="GA4 property ID, numbers only (Admin -> Property details)")
 
     def __init__(self):
         self.valves = self.Valves()
