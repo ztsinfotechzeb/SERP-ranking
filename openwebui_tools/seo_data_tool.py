@@ -1,7 +1,7 @@
 """
 title: SEO Data
 author: zebratechies
-version: 1.2
+version: 1.3
 requirements: google-api-python-client, google-auth, requests, beautifulsoup4
 description: Gives the model real data: your Google Search Console queries/pages, GA4 traffic, and on-page SEO of any URL (yours or a competitor's).
 """
@@ -86,6 +86,24 @@ class Tools:
                                            body=body).execute().get("rows", [])
 
     # ------------------------------------------------------------ Search Console
+    def gsc_list_sites(self) -> str:
+        """
+        List the Search Console properties this tool can access, with the exact
+        property name to use as gsc_site_url. Use this to fix 403 permission errors.
+        """
+        try:
+            svc = self._service("searchconsole", "v1",
+                                "https://www.googleapis.com/auth/webmasters.readonly")
+            sites = svc.sites().list().execute().get("siteEntry", [])
+            if not sites:
+                return ("No properties visible. Add the service account email as a user in "
+                        "Search Console -> Settings -> Users and permissions.")
+            return f"Current gsc_site_url valve: {self.valves.gsc_site_url}\n" + _table(
+                [(s["siteUrl"], s.get("permissionLevel", "")) for s in sites],
+                ["siteUrl (use this exact value)", "permission"])
+        except Exception as e:
+            return f"GSC error: {e}"
+
     def gsc_top_queries(self, days: int = 28, limit: int = 30, contains: str = "") -> str:
         """
         Get zebratechies.com's top Google search queries from Search Console:
