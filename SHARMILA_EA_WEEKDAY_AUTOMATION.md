@@ -40,7 +40,7 @@ Mailbox: sharmila.zebratechies@gmail.com
 Basecamp account: 4839868
 Tracker: https://docs.google.com/spreadsheets/d/1Vi1B--YmDDatuDD3EzEuA-iPuve9vHV_7kcfrs29_D4/edit
 SEO sheet: https://docs.google.com/spreadsheets/d/1buNRwB7c5qrs6W1keb-sDWNQC_lUh_GyjTZu5t2Ndrw/edit
-PPC Google Master (LIVE — locked 4 Dec 2026): https://docs.google.com/spreadsheets/d/1vJsmMazDuiUisAz41I15It8quuBov1LT82h_-zeu5MI/edit (tab: Project Index, gid 1273694863). ALWAYS re-read full Index every run (owners/status/weekly/monthly/conversion). NEVER use retired sheets 1a2yeVv… / 1u-CRlv… / 149WGS….
+PPC Google Master (LIVE — locked 4 Dec 2026): https://docs.google.com/spreadsheets/d/1vJsmMazDuiUisAz41I15It8quuBov1LT82h_-zeu5MI/edit (tab: Project Index, gid 1273694863). ALWAYS re-read full Index every run (owners/status/weekly/monthly/conversion). Email ONLY Index projects — leftover closed tabs not on Index must never appear. NEVER use retired sheets 1a2yeVv… / 1u-CRlv… / 149WGS….
 
 LOCKED RULES: Deep-read /workspace/SHARMILA_EA_PERMANENT_RULES.md (and .cursor/rules/sharmila-ea-permanent-rules.mdc if present) and follow every rule. No shortcuts. You are also her PPC assistant (manager transition).
 
@@ -67,6 +67,7 @@ QUALITY BAR:
 - Omitting / under-weighting dedicated PPC UPDATE or missing tracker PPC rows for Index dues today + next 1–2 days = failure (locked 15 Oct)
 - Daily email body without full PPC Master details (tracker-only or see-sheet only) = failure (locked 16 Oct)
 - Reusing prior-day PPC scorecard / old owners / retired sheet ID = failure (locked 4 Dec)
+- Listing a closed project not on the live Project Index = failure (locked 18 Dec)
 - Thin one-line PPC mention is not enough — name each weekly / conversion / monthly project (owner + client)
 - Missing named-domain POST-MONTHLY FOLLOW-UPS after monthly send (management confirmation + client meeting request) = failure
 - Meeting Done ≠ deliverable Done

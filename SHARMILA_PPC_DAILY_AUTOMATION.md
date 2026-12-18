@@ -48,6 +48,8 @@ PPC Google Master (LIVE — locked 4 Dec 2026 — USE THIS EVERY RUN):
   Tab: Project Index (gid 1273694863)
   ALWAYS re-read the full Index every run — Responsible Employee, Account Status, Weekly Day, Monthly Date, Convertion Report. Never reuse a prior day’s cached list.
   While individual project tabs are still being updated, Index owns owners + schedule dates. Do not pull person/dates from stale project tabs.
+  CLOSED / REMOVED: email ONLY projects on the live Index. A leftover project tab that is not on the Index (closed account) must never appear in the brief, tracker, dues, or roster — not even as FYI.
+  Schedule sync into tabs (when asked): update ONLY Master Profile U5 (Monthly), Z5 (Weekly Reporting Date), AA5 (Weekly Conversion Reporting Date). No other cells.
   Removed Index rows must not appear in the email. NEVER use retired sheets: 1a2yeVv… / 1u-CRlv… / 149WGS….
 
 LOCKED RULES (also in /workspace/SHARMILA_EA_PERMANENT_RULES.md if present):
