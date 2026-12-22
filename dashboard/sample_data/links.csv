@@ -1,0 +1,4 @@
+Referring page URL,Domain rating,Target URL,Anchor,Nofollow
+https://www.directory.example/agencies,45,https://example.com/,Example Agency,false
+https://directory.example/ppc,45,https://example.com/white-label-ppc/,white label ppc,false
+https://blog.example.org/post,30,https://example.com/seo-services/,seo services,true

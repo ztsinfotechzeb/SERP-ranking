@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Client exports stay local
+*.csv
+*.zip
+!dashboard/sample_data/*.csv

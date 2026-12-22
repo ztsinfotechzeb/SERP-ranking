@@ -1,0 +1,6 @@
+Address,Content Type,Status Code,Indexability,Title 1,Meta Description 1,H1-1,Word Count
+https://example.com/,text/html; charset=UTF-8,200,Indexable,Example Agency,PPC and SEO agency,Example Agency,900
+https://example.com/white-label-ppc/,text/html; charset=UTF-8,200,Indexable,PPC Services,,White Label PPC,150
+https://example.com/seo-services/,text/html; charset=UTF-8,200,Indexable,PPC Services,SEO services,,700
+https://example.com/old-page/,text/html; charset=UTF-8,404,Non-Indexable,,,,0
+https://example.com/logo.png,image/png,200,Indexable,,,,0
