@@ -1,6 +1,6 @@
 # Local SEO Dashboard
 
-Runs on your laptop. Python calculates numbers, Ollama writes the report. Uploaded data stays local.
+Runs on your laptop. Python calculates numbers, Ollama writes the report. Uploaded and Google data stays local.
 
 ## Run (Windows 11)
 
@@ -11,7 +11,18 @@ Runs on your laptop. Python calculates numbers, Ollama writes the report. Upload
 
 Stop: close the black window.
 
-## Files to upload
+## Connect Google (one time)
+
+Read-only. Login is saved in `%LOCALAPPDATA%\seo-dashboard-google`. Never share those files.
+
+1. Open https://console.cloud.google.com and create a project.
+2. **APIs & Services > Library**: enable **Google Search Console API**, **Google Analytics Data API**, **Google Analytics Admin API**.
+3. **Google Auth Platform**: set app name and email. Audience: **Internal** if offered (Google Workspace). Otherwise **External**, and add your email under **Test users**; Google then ends the login every 7 days.
+4. **Clients > Create client > Desktop app**. Download the JSON.
+5. Dashboard, left panel: upload the JSON, click **Connect Google**, sign in, tick both permissions.
+6. Choose site, property and period. Click **Load data**.
+
+## Files to upload (without Google, or for backlinks and audit)
 
 | Box | Export from |
 |---|---|
@@ -25,7 +36,7 @@ Exports must be in English.
 
 ## Limits
 
-- No live data. Upload fresh exports each time.
+- Google data loads only when you click **Load data**. Backlinks have no Google API, so upload that file.
 - Small models make mistakes. Check every report before sending. Numbers missing from your data are flagged.
 - Search Console exports at most 1,000 rows.
 

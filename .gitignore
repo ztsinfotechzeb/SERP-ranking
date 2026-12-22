@@ -5,3 +5,7 @@ __pycache__/
 *.csv
 *.zip
 !dashboard/sample_data/*.csv
+# Google login files
+client_secret*.json
+client.json
+token.json

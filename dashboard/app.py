@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 import analysis as a
+import google_data as g
 import llm
 
 SAMPLES = Path(__file__).parent / "sample_data"
@@ -41,8 +42,58 @@ def metric(col, label, totals, key, suffix=""):
     col.metric(label, value, delta)
 
 
+def google_panel():
+    """Connect to Google and load data into this browser tab."""
+    if not g.CLIENT.exists():
+        st.caption("One-time setup: see README, 'Connect Google'.")
+        f = st.file_uploader("Google client JSON", type=["json"])
+        if f:
+            g.save_client(f.getvalue())
+            st.rerun()
+        return
+    if not g.TOKEN.exists():
+        if st.button("Connect Google", type="primary"):
+            with st.spinner("Finish sign-in in the new browser tab (3 minutes)."):
+                g.connect()
+            st.rerun()
+        if st.button("Use a different client JSON"):
+            g.CLIENT.unlink(missing_ok=True)
+            st.rerun()
+        return
+    if st.button("Disconnect Google"):
+        g.disconnect()
+        for k in ("google_lists", "google_data"):
+            st.session_state.pop(k, None)
+        st.rerun()
+    http = g.session()
+    if "google_lists" not in st.session_state:
+        with st.spinner("Loading your sites..."):
+            st.session_state["google_lists"] = (g.sites(http), g.properties(http))
+    sites, props = st.session_state["google_lists"]
+    site = st.selectbox("Search Console site", sites, index=None, placeholder="Choose site")
+    prop = st.selectbox("GA4 property", list(props), index=None, placeholder="Choose property")
+    days = st.selectbox("Period, vs previous", [7, 28, 90], index=1, format_func=lambda d: f"{d} days")
+    if st.button("Load data", type="primary", disabled=not (site or prop)):
+        st.session_state.pop("google_data", None)
+        with st.spinner("Loading from Google..."):
+            (start, end), _ = g.periods(days)
+            st.session_state["google_data"] = {
+                "gsc": g.fetch_gsc(http, site, days) if site else None,
+                "ga4": g.fetch_ga4(http, props[prop], days) if prop else None,
+                "label": f"{site or 'no site'} | {prop or 'no GA4'} | {start} to {end}, vs previous {days} days",
+            }
+    if "google_data" in st.session_state and st.button("Clear Google data"):
+        del st.session_state["google_data"]
+        st.rerun()
+
+
 with st.sidebar:
     sample = st.toggle("Use sample data", help="Made-up numbers, to try the dashboard.")
+    st.header("Google")
+    try:
+        google_panel()
+    except g.GoogleError as exc:
+        st.error(str(exc))
     st.header("Upload exports")
     raw = {
         "gsc": upload("Search Console: current (ZIP or CSV)", ("zip", "csv")),
@@ -74,6 +125,11 @@ if ga4 is not None and ga4_prev is not None:
         ga4.attrs["dimension"] = dimension
     else:
         st.sidebar.error("GA4 files use different reports. Previous period ignored.")
+live = None if sample else st.session_state.get("google_data")
+if live:
+    notice.info("Google data: " + live["label"])
+    # Replaces GSC and GA4 uploads together, so two sites never mix.
+    gsc, ga4 = dict(live["gsc"] or {}), live["ga4"]
 links = load("Backlinks", raw["links"], a.load_backlinks)
 crawl = load("Screaming Frog", raw["crawl"], a.load_crawl)
 issues = a.crawl_issues(crawl) if crawl is not None else None
@@ -103,7 +159,7 @@ with tabs[1]:
         metric(c[0], "Clicks", totals, "clicks")
         metric(c[1], "Impressions", totals, "impressions")
         metric(c[2], "CTR", totals, "ctr", "%")
-        facts.append(f"SEARCH CONSOLE {kind.upper()} TOTALS (exported rows only)\n"
+        facts.append(f"SEARCH CONSOLE {kind.upper()} TOTALS (listed rows only)\n"
                      + "\n".join(f"- {k}: {a.fmt(float(v))}" for k, v in totals.items()))
         sections = {
             "Biggest click drops": a.drops(df, "clicks"),
@@ -120,7 +176,7 @@ with tabs[1]:
                 facts.append(f"{name.upper()} (QUERIES)\n" + a.rows_text(
                     part, ["query", "clicks", "clicks_prev", "change", "impressions", "ctr_%", "position"], 5))
     if gsc:
-        st.caption("Google exports max 1,000 rows and hides rare queries, so totals can be lower than in "
+        st.caption("Google hides rare queries, and CSV exports stop at 1,000 rows, so totals can differ from "
                    "Search Console. A row missing from one period counts as 0.")
 
 with tabs[2]:
